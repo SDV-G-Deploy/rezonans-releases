@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="i18n-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b181a">
+<title data-i18n="app.name">Rezonans</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Real nature sounds, noise colours, singing bowls and pure tones. Mix your own — no ads, no sign-up.">
+<meta property="og:title" content="Rezonans — sound mixer"><meta property="og:description" content="Real nature sounds, noise colours, singing bowls and pure tones. Mix your own — no ads, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sdv-g-deploy.github.io/rezonans-releases/"><meta property="og:image" content="https://sdv-g-deploy.github.io/rezonans-releases/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script>window.__rezWeb = 1;</script>
+</head>
+<body>
+<div class="app" id="app">
+<header class="bar">
+  <h1 data-i18n="app.name">Rezonans</h1>
+  <div class="bar-acts">
+    <button class="ib cu outb" id="outBtn" aria-label="Sound: headphones" data-i18n-aria="out.aria.hp"></button>
+    <button class="ib" id="setBtn" aria-label="Settings" data-i18n-aria="set.title"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- СЛУШАТЬ -->
+  <section class="view" id="v-listen" hidden>
+    <p class="greet" id="greet" hidden></p>
+    <div id="cont" class="top-card" hidden></div>
+    <div id="myWrap" hidden>
+      <div class="sec-h"><h2 data-i18n="listen.myMixes">My mixes</h2><button class="link" data-goto="mine"><span data-i18n="common.all">All</span> <span class="dir-ic" aria-hidden="true">→</span></button></div>
+      <div class="scenes" id="myScenes"></div>
+    </div>
+    <!-- 2.0: звуки одним касанием -->
+    <div id="qsWrap" hidden>
+      <div class="sec-h"><h2 data-i18n="amb.title">Sounds</h2><span class="qhint" data-i18n="amb.quickHint">One tap — and it plays</span></div>
+      <div class="hs qsr" id="qsnd"></div>
+    </div>
+    <div class="sec-h"><h2 data-i18n="listen.scenes">Scenes</h2><span class="hint" data-i18n="listen.scenesHint">Tap to play</span></div>
+    <div id="sugg" class="top-card"></div>
+    <div id="scenes"></div>
+    <div class="sec-h"><h2 data-i18n="nav.freq">Frequencies</h2><button class="link" data-goto="freq"><span data-i18n="common.all">All</span> <span class="dir-ic" aria-hidden="true">→</span></button></div>
+    <div class="hs" id="qfreq"></div>
+    <p class="fine" data-i18n="disclaimer">Labels describe traditions, not medical properties. This is not treatment.</p>
+  </section>
+
+  <!-- ЧАСТОТЫ -->
+  <section class="view" id="v-freq" hidden>
+    <div class="dialcard">
+      <div class="dial-ctx" id="dctx">pure tone</div>
+      <button class="dial-read" id="dval" aria-label="Enter an exact frequency" data-i18n-aria="freq.enterAria"><b id="dfv">432</b><small data-i18n="unit.hzShort">Hz</small></button>
+      <div class="dial-lbl" id="dfl"></div>
+      <p class="proof" data-i18n="freq.proof">The frequency is exact — check it with any tuner</p>
+      <div class="ruler" id="ruler1"><canvas aria-hidden="true"></canvas><i class="needle"></i></div>
+      <div class="dial-steps">
+        <button class="st" data-d="-1" aria-label="Minus 1 hertz" data-i18n-aria="freq.minus1"><bdi data-i18n="freq.step.m1">−1</bdi></button><button class="st" data-d="-0.1" aria-label="Minus 0.1 hertz" data-i18n-aria="freq.minus01"><bdi data-i18n="freq.step.m01">−0.1</bdi></button>
+        <button class="st fav" id="favBtn" aria-pressed="false" aria-label="Add to favorites" data-i18n-aria="fav.add"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
+        <button class="st" data-d="0.1" aria-label="Plus 0.1 hertz" data-i18n-aria="freq.plus01"><bdi data-i18n="freq.step.p01">+0.1</bdi></button><button class="st" data-d="1" aria-label="Plus 1 hertz" data-i18n-aria="freq.plus1"><bdi data-i18n="freq.step.p1">+1</bdi></button>
+      </div>
+      <p class="warn" id="dwarn"></p>
+      <div class="pure">
+        <div class="pure-h" data-i18n="pure.title">Pure tone</div>
+        <div class="opt"><div><b data-i18n="pure.waveform">Waveform</b></div>
+          <span class="seg" id="pwave"><button data-w="sine" data-i18n="pure.sine">Sine</button><button data-w="triangle" data-i18n="pure.triangle">Triangle</button></span></div>
+        <div class="opt opt-col"><div><b data-i18n="live.title">Tone</b><small id="pliveNote"></small></div>
+          <span class="seg seg3" id="plive" role="group" aria-label="Tone" data-i18n-aria="live.title"><button data-l="flat" data-i18n="live.flat">Steady</button><button data-l="wave" data-i18n="live.wave">Wave</button><button data-l="wide" data-i18n="live.wide">Wide</button></span></div>
+        <div class="opt"><div><b data-i18n="layer.body">Deep bass</b><small data-i18n="pure.bodySub">a quiet tone octaves lower, 40–80 Hz</small></div><button class="sw" id="pbody" aria-label="Deep bass" data-i18n-aria="layer.body"></button></div>
+        <div class="opt" id="pbinRow"><div><b data-i18n="pure.bin">Headphone beat</b><small id="pbinNote"></small></div><button class="sw" id="pbin" aria-label="Headphone beat" data-i18n-aria="pure.binAria"></button></div>
+        <div class="fld" id="pbeatRow"><label for="pbeat"><span data-i18n="pure.beat">Difference between ears</span> <b id="pbv"></b></label><input type="range" id="pbeat" min="1" max="40" step="0.5"></div>
+      </div>
+    </div>
+    <div class="list" id="flist"></div>
+    <p class="fine" data-i18n="disclaimer">Labels describe traditions, not medical properties. This is not treatment.</p>
+  </section>
+
+  <!-- МОЁ -->
+  <section class="view" id="v-mine" hidden>
+    <p class="stat" id="mineStat" hidden></p>
+    <div class="seg2" role="tablist" aria-label="Mine" data-i18n-aria="nav.mine">
+      <button role="tab" data-m="mixes" aria-selected="true" data-i18n="mine.mixes">Mixes</button><button role="tab" data-m="favs" aria-selected="false" data-i18n="nav.freq">Frequencies</button>
+    </div>
+    <div id="mineMixes"></div>
+    <div id="mineFavs" hidden></div>
+  </section>
+</main>
+
+<!-- мини-плеер + навигация -->
+<div class="dock">
+  <div class="mini" id="mini">
+    <button class="mini-open" id="miniOpen" aria-label="Open player" data-i18n-aria="mini.open">
+      <canvas id="miniCv" aria-hidden="true"></canvas>
+      <span class="mini-t"><b id="mT"></b><small id="mS"></small></span>
+      <span class="mini-tm" id="mTm" hidden></span>
+    </button>
+    <button class="pp" id="miniPlay" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Sections" data-i18n-aria="nav.aria">
+    <button data-v="listen"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 17.5a7.5 7.5 0 0 1 15 0"/><path d="M2.5 17.5h19"/><path d="M12 6.5V4"/></svg></span><span data-i18n="nav.listen">Listen</span></button>
+    <button data-v="freq"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12c2-6 4-6 5 0s3 6 5 0 3-6 5 0 3 6 5 0"/></svg></span><span data-i18n="nav.freq">Frequencies</span></button>
+    <button data-v="mine"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span data-i18n="nav.mine">My library</span></button>
+  </nav>
+</div>
+</div>
+
+<!-- ПОЛНЫЙ ПЛЕЕР -->
+<div class="np" id="np" role="dialog" aria-modal="true" aria-label="Now playing" data-i18n-aria="st.playing" inert>
+  <div class="np-top">
+    <header class="np-bar">
+      <button class="ib" id="npClose" aria-label="Minimize player" data-i18n-aria="np.close"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="np-title"><small id="npKind">Now playing</small><b id="npName"></b><button class="np-tm" id="npTm" hidden></button></div>
+      <button class="ib" id="npMore" aria-label="More" data-i18n-aria="np.more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
+    </header>
+    <div class="bowl"><canvas id="bowl" aria-hidden="true"></canvas>
+      <div class="bowl-read">
+        <div class="br-read" id="brRead" hidden><b id="brWord" aria-live="polite">Breathe in</b><small id="brSub" dir="ltr"></small></div>
+        <button class="fval" id="npVal" aria-label="Enter an exact frequency" data-i18n-aria="freq.enterAria"><b id="npF"></b><small data-i18n="unit.hzShort">Hz</small></button><span id="npL"></span><i id="npS"></i></div>
+      <button class="bw" id="brBtn" aria-pressed="false" aria-label="Breathe: a guided rhythm" data-i18n-aria="breath.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6" opacity=".7"/><circle cx="12" cy="12" r="9.8" opacity=".4"/></svg><span data-i18n="breath.title">Breathe</span></button>
+      <button class="bw r" id="handBtn" aria-pressed="false" aria-label="Play the bowl" data-i18n-aria="hand.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3.2 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg><span data-i18n="hand.btn">Play</span></button>
+    </div>
+  </div>
+  <div class="ruler slim" id="ruler2"><canvas aria-hidden="true"></canvas><i class="needle"></i></div>
+  <div id="npMix">
+    <div class="lay-h"><h3><span data-i18n="layers.title">Layers</span> <span id="layCount"></span></h3><span class="hint" id="layHint" data-i18n="layers.hint">“⋯” or press and hold — settings</span><button class="link lay-show" id="layShow" data-i18n="layers.show">Add tones and bowls</button></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="amb-row" id="ambRow" role="group" aria-label="Sounds" data-i18n-aria="amb.title"></div>
+    <div class="coach lcard" id="liveCard" role="note" hidden>
+      <p><b data-i18n="liveCard.title">New: Tone</b> <span data-i18n="liveCard.text">The tone can sway gently or sound wider. The frequency stays exact.</span></p>
+      <span class="lc-b"><button data-lc="go" data-i18n="liveCard.go">Listen</button><button class="ghost" data-lc="no" data-i18n="common.notNow">Not now</button></span>
+    </div>
+    <div class="coach" id="coach" role="note" hidden>
+      <p data-i18n="coach.text">Tap to turn a layer on. Slide up or down for volume. Press and hold for settings</p>
+      <button id="coachOk" data-i18n="common.gotIt">Got it</button>
+    </div>
+  </div>
+  <div id="npSimple" hidden>
+    <p class="np-proof" id="npProof"></p>
+    <p class="np-hint" data-i18n="np.simpleHint">Touch the bowl — it will answer</p>
+    <button class="pill np-full" id="npFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="np.full">Adjust sound</span></button>
+    <div class="like-slot"><div class="like" id="likeCard" role="note" hidden>
+      <span data-i18n="like.q">Like it?</span><button data-like="save" data-i18n="common.save">Save</button><i aria-hidden="true">·</i><button data-like="timer" data-i18n="timer.title">Timer</button><button class="x" data-like="no" aria-label="Close" data-i18n-aria="common.close">×</button>
+    </div></div>
+  </div>
+  <div id="npPure" hidden>
+    <div class="fld"><label for="pvol"><span data-i18n="common.volume">Volume</span> <b id="pvv"></b></label><input type="range" id="pvol" min="0" max="100"></div>
+    <div class="chips" id="npPureChips"></div>
+  </div>
+  <div class="ctrl">
+    <button class="cb" id="cTimer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg><span class="l" data-i18n="timer.title">Timer</span><small id="tmLbl">off</small></button>
+    <button class="cb" id="cWave"><svg viewBox="0 0 24 24"><path d="M3 12c3-5 6-5 9 0s6 5 9 0"/><path d="M17 5l3 2-3 2"/></svg><span class="l" data-i18n="wave.title">Smooth sweep</span><small id="wvLbl">off</small></button>
+    <button class="cb" id="cSpace"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></svg><span class="l" data-i18n="space.title">Room echo</span><small id="spLbl">room</small></button>
+    <button class="cb" id="cSave"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="l" id="saveLbl">Save</span><small>to Mine</small></button>
+  </div>
+  <div class="playrow"><button class="big" id="npPlay" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg></button></div>
+</div>
+
+<!-- 1.7: ПЕРВОЕ КАСАНИЕ (только при самом первом запуске) -->
+<div class="first" id="first" role="dialog" aria-modal="true" aria-label="Welcome" data-i18n-aria="first.aria" tabindex="-1" hidden>
+  <button class="f-lang" id="fLang" aria-expanded="false" aria-controls="fLangs"></button>
+  <div class="f-langs" id="fLangs" hidden></div>
+  <p class="f-greet" id="fGreet"></p>
+  <div class="f-bowl" id="fBowl" role="button" tabindex="0" aria-label="Touch the bowl — it will ring" data-i18n-aria="first.bowlAria">
+    <canvas id="fCv" aria-hidden="true"></canvas>
+    <span class="f-in" aria-hidden="true"><span class="f-hz">432<small data-i18n="unit.hzShort">Hz</small></span><span class="f-cta" id="fCta" data-i18n="first.tap">Touch the bowl</span></span>
+  </div>
+  <p class="f-sub" data-i18n="first.sub">Real nature, living tones. No ads, no sign-up.</p>
+  <div class="f-step" id="fStep" role="group" aria-live="polite"></div>
+</div>
+
+<!-- ЛИСТЫ -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Panel" data-i18n-aria="sheet.aria" tabindex="-1" inert>
+  <div class="sh-top"><i class="grab"></i></div>
+  <div class="sh-body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 1.9: страница видна не позже чем через 4 с, даже если модули не загрузились (ui.js снимает класс раньше) -->
+<script>setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 4000);</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

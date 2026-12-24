@@ -1,0 +1,120 @@
+/* 1.8 «премиальная отделка» (заготовка): живые значки, ночной экран, «Тишина», диск частоты, «Характер».
+   Только transform / opacity в анимациях; всё движение выключается при «меньше движения». */
+
+/* ---------- живые значки слоёв ---------- */
+.lic{position:relative;display:block;width:22px;height:22px;overflow:hidden}
+.lic .l-lp{position:absolute;inset:0;display:block}
+.tile .ico .lic svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.8}
+.lic .l-sc{overflow:hidden}
+.lic .l-lw{position:absolute;top:0;left:0;width:200%;height:100%;display:block}
+.lic .l-dim{opacity:.6}
+.lic .l-amp{transform:scaleY(calc(.3 + .7 * var(--lv, 1)));transition:transform .3s ease-out}
+.lic .l-ampo{opacity:calc(.3 + .7 * var(--lv, .7));transition:opacity .3s ease-out}
+.lic .l-ripple{opacity:.55}.lic .l-r2{opacity:0}
+.lic .l-swing{transform-origin:50% 10%}
+.lic .l-tube{transform-origin:50% 12%}.lic .l-t1{transform-origin:29% 12%}.lic .l-t3{transform-origin:71% 12%}
+.lic .l-shim{transform-origin:50% 56%}
+/* движутся только: плеер открыт, звук идёт, слой включён и слышен (.act ставит опрос уровня) */
+body.live.np-open:not(.night) .tile.on .lic.act .l-sc .l-lw{animation:lic-scroll 3.2s linear infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-s2 .l-lw{animation-duration:4.6s}
+body.live.np-open:not(.night) .tile.on .lic.act .l-s3 .l-lw{animation-duration:6.5s}
+body.live.np-open:not(.night) .tile.on .lic.act .l-s1r .l-lw{animation-direction:reverse}
+body.live.np-open:not(.night) .tile.on .lic.act .l-breathe{animation:lic-breathe 6s ease-in-out infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-pulse{animation:lic-pulse 3.4s ease-in-out infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-ripple{animation:lic-ripple 2.6s ease-out infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-r2{animation-delay:-1.3s}
+body.live.np-open:not(.night) .tile.on .lic.act .l-swing{animation:lic-swing 3s ease-in-out infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-tube{animation:lic-tinkle 1.5s ease-in-out infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-t1{animation-duration:1.25s;animation-delay:-.4s}
+body.live.np-open:not(.night) .tile.on .lic.act .l-t3{animation-duration:1.8s;animation-delay:-.9s}
+body.live.np-open:not(.night) .tile.on .lic.act .l-tine{animation:lic-buzz .11s linear infinite alternate}
+body.live.np-open:not(.night) .tile.on .lic.act .l-hum{animation:lic-hum 1.1s ease-in-out infinite alternate}
+body.live.np-open:not(.night) .tile.on .lic.act .l-shim{animation:lic-spin 9s linear infinite}
+body.live.np-open:not(.night) .tile.on .lic.act .l-glow{animation:lic-hum 1.9s ease-in-out infinite alternate}
+body.live.np-open:not(.night) .tile.on .lic.act .l-rain{animation:lic-rain .9s linear infinite}
+@keyframes lic-scroll{to{transform:translateX(-50%)}}
+@keyframes lic-breathe{50%{transform:scaleY(.45)}}
+@keyframes lic-pulse{50%{transform:scale(1.06,.7)}}
+@keyframes lic-ripple{0%{transform:translateY(2.5px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-3.5px) scale(1.3);opacity:0}}
+@keyframes lic-swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes lic-tinkle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes lic-buzz{from{transform:translateX(-.45px)}to{transform:translateX(.45px)}}
+@keyframes lic-hum{from{opacity:.25}to{opacity:1}}
+@keyframes lic-spin{to{transform:rotate(360deg)}}
+@keyframes lic-rain{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(3px);opacity:0}}
+
+/* ---------- «Тишина» и «Ночь» по бокам большой кнопки ---------- */
+.playrow.pr3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 10px 2px}
+.side{justify-self:center;min-width:72px;min-height:60px;padding:6px 8px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink)}
+.side svg{width:24px;height:24px}
+.side span{font-size:13px;font-weight:500;line-height:1.1;color:var(--mute)}
+.side:active{background:var(--s2)}
+.side:disabled{opacity:.45}
+.side[aria-pressed=true]{background:var(--cuS)}.side[aria-pressed=true] span,.side[aria-pressed=true] svg{color:var(--cu)}
+
+/* ---------- «Характер: мягче ↔ ярче» ---------- */
+/* «Характер» — в своём листе (меню «⋯» плеера микса) */
+.tilt{padding:8px 0 0;display:flex;align-items:center;gap:12px}
+.tilt>label{display:flex;flex-direction:column;flex:none;min-width:6.2em;font-size:13px;line-height:1.2;color:var(--mute)}
+.tilt>label b{color:var(--ink);font-weight:600;font-size:12.5px;white-space:nowrap}
+.tilt-r{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.tilt-r input{flex:1;min-width:0}
+.tilt-r span{font-size:12.5px;color:var(--mute);flex:none}
+
+/* ---------- диск частоты ---------- */
+.rot-sw{margin:4px auto 4px}
+.rot-wrap{display:none;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}
+body.dialmode #rot1{display:flex}
+body.dialmode #ruler1,body.dialmode #dval,body.dialmode #dfl{display:none}
+body.dialmode.np-pure #rot2{display:flex}
+body.dialmode.np-pure #ruler2{display:none}
+.rot{position:relative;width:min(232px,62vw);aspect-ratio:1;touch-action:none;border-radius:50%;cursor:grab;outline-offset:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rot-small .rot{width:min(164px,42vw)}
+.rot-wrap.active .rot{cursor:grabbing}
+.rot svg{width:100%;height:100%;display:block;overflow:visible}
+.rot-track{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.rot-face{fill:var(--s2);stroke:color-mix(in srgb,var(--cu) 35%,var(--line));stroke-width:1.5;transition:fill .2s}
+.rot-knurl{stroke:var(--mute);stroke-width:1.6;opacity:.55}
+.rot-grip{fill:var(--cu);stroke:none}
+.rot-knob{transform-box:view-box;transform-origin:100px 100px}
+.rot-ptr{fill:var(--cu);stroke:none}
+.rot-read{position:absolute;inset:23%;border-radius:50%;background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;box-shadow:inset 0 1px 5px rgba(0,0,0,.14);text-align:center;line-height:1.1}
+.rot-read b{font:400 40px/1 var(--fh);font-variant-numeric:tabular-nums}
+.rot-read small{font:400 15px var(--fh);color:var(--mute)}
+.rot-read span{font-size:12.5px;color:var(--cu);max-width:88%;margin-top:3px;min-height:1.1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rot-read i{font-style:normal;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);min-height:1.1em}
+.rot-small .rot-read b{font-size:30px}.rot-small .rot-read span{font-size:11.5px}
+.rot-wrap.on-detent .rot-track{stroke:color-mix(in srgb,var(--cu) 70%,transparent)}
+.rot-wrap.detent .rot-track{animation:rot-det .4s ease-out}
+.rot-wrap.fine .rot-face{fill:color-mix(in srgb,var(--teal) 16%,var(--s2))}
+.rot-fine{min-height:44px;padding:0 16px;border-radius:22px;background:var(--s2);font-size:14px;font-weight:500;color:var(--ink)}
+.rot-fine[aria-pressed=true]{background:var(--teal);color:light-dark(#ffffff,#0b181a)}
+@keyframes rot-det{from{stroke-width:6;stroke:var(--cu)}to{stroke-width:2}}
+#rot2{padding:0 0 6px}
+
+/* ---------- ночной экран ---------- */
+.night{position:fixed;inset:0;z-index:50;background:#000;color:#8c8c8c;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+body.night{background:#000}
+body.night .app,body.night .dock,body.night .np,body.night .sheet,body.night .scrim,body.night .toast{visibility:hidden!important}
+.nt-box{display:flex;flex-direction:column;align-items:center;gap:26px;transition:translate 3s ease-in-out}
+.nt-ring{width:156px;height:156px;display:grid;place-items:center}
+.nt-ring i{width:100%;height:100%;border-radius:50%;border:1.5px solid rgba(108,194,185,.3);transform:scale(.8);opacity:.35}
+.night.live .nt-ring i{animation:nt-breathe 10s ease-in-out infinite}
+@keyframes nt-breathe{0%,100%{transform:scale(.78);opacity:.4}45%{transform:scale(1);opacity:.9}}
+.nt-time{font:400 34px/1 var(--fh);color:#7a7a7a;font-variant-numeric:tabular-nums;min-height:34px;letter-spacing:.5px}
+.nt-state{font-size:15px;min-height:20px;opacity:0;transition:opacity .5s}
+.nt-state.show{opacity:1}
+.nt-hint,.nt-bright{position:absolute;left:24px;right:24px;margin:0;text-align:center;font-size:14px;line-height:1.4;color:#8c8c8c}
+.nt-hint{bottom:calc(48px + var(--sab));opacity:0;transition:opacity .8s}
+.nt-hint.show{opacity:1}
+.nt-bright{top:calc(40px + var(--sat))}
+.nt-acts{position:absolute;left:0;right:0;bottom:calc(100px + var(--sab));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0;pointer-events:none}
+.nt-acts:focus-within{opacity:1;pointer-events:auto}
+.nt-acts button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #3a3a3a;color:#b0b0b0;font-size:14px}
+
+@media (prefers-reduced-motion: reduce){
+  .lic *,.night .nt-ring i,.rot-wrap .rot-track{animation:none!important;transition:none!important}
+  .nt-box{transition:none}
+}
+.rot-sw button{height:44px;border-radius:20px}
+.rot-small .rot-read span{display:none}

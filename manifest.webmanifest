@@ -1,0 +1,16 @@
+{
+  "name": "Rezonans — sound mixer",
+  "short_name": "Rezonans",
+  "description": "Real nature sounds, noise colours, singing bowls and pure tones. Mix your own, no ads, no sign-up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1a1c",
+  "theme_color": "#0b181a",
+  "categories": ["music", "lifestyle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

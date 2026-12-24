@@ -1,0 +1,38 @@
+{
+ "en": {
+  "snd.air.wind": "Wind",
+  "snd.air.wind.d": "Wind in the reeds by the sea",
+  "snd.air.wind-storm": "Storm wind",
+  "snd.air.wind-storm.d": "A strong gale",
+  "snd.air.leaves": "Breeze in leaves",
+  "snd.air.leaves.d": "Light wind and rustling leaves",
+  "snd.air.fire": "Fireplace",
+  "snd.air.fire.d": "Flames, crackle and pops",
+  "snd.air.campfire": "Campfire",
+  "snd.air.campfire.d": "Open fire and crickets",
+  "snd.air.crickets": "Crickets",
+  "snd.air.crickets.d": "Crickets at night",
+  "snd.air.night": "Summer night",
+  "snd.air.night.d": "Night insects in September",
+  "snd.air.frogs": "Frogs",
+  "snd.air.frogs.d": "A rice field at night"
+ },
+ "ru": {
+  "snd.air.wind": "Ветер",
+  "snd.air.wind.d": "Ветер в камышах у моря",
+  "snd.air.wind-storm": "Штормовой ветер",
+  "snd.air.wind-storm.d": "Сильный шторм",
+  "snd.air.leaves": "Ветер в листве",
+  "snd.air.leaves.d": "Лёгкий ветер и шелест листьев",
+  "snd.air.fire": "Камин",
+  "snd.air.fire.d": "Пламя, треск и щелчки",
+  "snd.air.campfire": "Костёр",
+  "snd.air.campfire.d": "Открытый огонь и сверчки",
+  "snd.air.crickets": "Сверчки",
+  "snd.air.crickets.d": "Ночные сверчки",
+  "snd.air.night": "Летняя ночь",
+  "snd.air.night.d": "Ночные насекомые в сентябре",
+  "snd.air.frogs": "Лягушки",
+  "snd.air.frogs.d": "Рисовое поле ночью"
+ }
+}

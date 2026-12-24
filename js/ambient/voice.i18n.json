@@ -1,0 +1,22 @@
+{
+  "en": {
+    "snd.voice.om": "Om",
+    "snd.voice.om.d": "Sung A-U-M, tuned to your tone",
+    "snd.voice.monks": "Monks' drone",
+    "snd.voice.monks.d": "Low throat drone with overtones",
+    "snd.voice.choir": "Choir",
+    "snd.voice.choir.d": "Wordless aah/ooh chord on your tone",
+    "snd.voice.hum": "Humming",
+    "snd.voice.hum.d": "Soft mmm on the out-breath"
+  },
+  "ru": {
+    "snd.voice.om": "Ом",
+    "snd.voice.om.d": "Пропетое А-У-М в тон вашей частоте",
+    "snd.voice.monks": "Гул монахов",
+    "snd.voice.monks.d": "Низкий горловой гул с обертонами",
+    "snd.voice.choir": "Хор",
+    "snd.voice.choir.d": "Аккорд «а-а / у-у» без слов, в ваш тон",
+    "snd.voice.hum": "Гудение",
+    "snd.voice.hum.d": "Мягкое «м-м-м» на выдохе"
+  }
+}

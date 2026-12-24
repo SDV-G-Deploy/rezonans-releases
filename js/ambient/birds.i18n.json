@@ -1,0 +1,22 @@
+{
+ "en": {
+  "snd.birds.dawn": "Dawn birds",
+  "snd.birds.dawn.d": "Dawn chorus in Brittany",
+  "snd.birds.forest": "Forest birds",
+  "snd.birds.forest.d": "Birds in the woods",
+  "snd.birds.cuckoo": "Cuckoo",
+  "snd.birds.cuckoo.d": "Distant cuckoo and a few birds",
+  "snd.birds.evening": "Nightingales",
+  "snd.birds.evening.d": "Nightingales in Provence"
+ },
+ "ru": {
+  "snd.birds.dawn": "Птицы на рассвете",
+  "snd.birds.dawn.d": "Утренний хор в Бретани",
+  "snd.birds.forest": "Птицы в лесу",
+  "snd.birds.forest.d": "Птицы среди деревьев",
+  "snd.birds.cuckoo": "Кукушка",
+  "snd.birds.cuckoo.d": "Кукушка вдали и немного птиц",
+  "snd.birds.evening": "Соловьи",
+  "snd.birds.evening.d": "Соловьи в Провансе"
+ }
+}
